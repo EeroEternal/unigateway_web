@@ -38,6 +38,8 @@
   --terminal-muted: #6a6a80;
   --terminal-prompt: #00d4aa;
   --footer-text: #44445a;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
 }
 
 /* ── Cursor Yellow Theme ────────────────────────────────────── */
@@ -61,6 +63,8 @@
   --terminal-muted: #7a7a98;
   --terminal-prompt: #a6e3a1;
   --footer-text: #b0b0b8;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.22);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.32);
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
@@ -75,6 +79,35 @@ body {
   color: var(--text);
   line-height: 1.7;
   transition: background var(--transition), color var(--transition);
+}
+
+.install-block code,
+.code-block {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.install-block code::-webkit-scrollbar,
+.code-block::-webkit-scrollbar {
+  height: 8px;
+}
+
+.install-block code::-webkit-scrollbar-track,
+.code-block::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.install-block code::-webkit-scrollbar-thumb,
+.code-block::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.install-block code::-webkit-scrollbar-thumb:hover,
+.code-block::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 a {
